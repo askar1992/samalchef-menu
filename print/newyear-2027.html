@@ -4,29 +4,31 @@
 <meta charset="UTF-8">
 <title>Samalchef — Новогоднее меню 2027 (PDF)</title>
 <!--
-  Шаблон для PDF. Блюда и цены берутся из ../newyear-menu.js.
+  Шаблон для PDF (A4, 2 страницы). Блюда и цены берутся из ../newyear-menu.js.
   Собрать PDF:  node print/build-pdf.js
+  Какие разделы на какой странице — атрибуты data-courses ниже.
 -->
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
 <style>
 @page { size: A4; margin: 0; }
 :root {
-  --night:  #0a1220;
-  --night2: #111d31;
-  --gold:   #d8b46a;
-  --gold-hi:#f6e3a8;
-  --gold-lo:#8e6a2e;
-  --cream:  #f3eadb;
-  --muted:  #a89d8c;
-  --line:   rgba(216,180,106,.28);
-  --line-soft: rgba(216,180,106,.14);
+  --red-1:  #7e1420;
+  --red-2:  #5e0d17;
+  --red-3:  #3e0710;
+  --card:   rgba(44,5,11,.62);
+  --gold:   #e0be78;
+  --gold-hi:#f8e7b2;
+  --gold-lo:#b08a45;
+  --cream:  #fbf1e3;
+  --muted:  #e0bfae;
+  --line:   rgba(240,206,140,.38);
+  --line-soft: rgba(240,206,140,.18);
   --serif:  'Playfair Display', Georgia, serif;
   --italic: 'Cormorant Garamond', Georgia, serif;
   --sans:   'Manrope', system-ui, sans-serif;
-  --gold-grad: linear-gradient(100deg, #a8803d 0%, #d8b46a 22%, #f6e3a8 40%, #e0bf78 55%, #fff3cf 64%, #c9a15a 78%, #e9c983 100%);
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html, body { background: #05080f; }
+html, body { background: #1a0306; }
 body {
   font-family: var(--sans);
   color: var(--cream);
@@ -41,17 +43,16 @@ body {
   overflow: hidden;
   page-break-after: always; break-after: page;
   background:
-    radial-gradient(160mm 110mm at 50% -8%, rgba(123,45,45,.55), transparent 70%),
-    radial-gradient(140mm 120mm at 105% 60%, rgba(216,180,106,.07), transparent 70%),
-    radial-gradient(140mm 120mm at -5% 95%, rgba(123,45,45,.25), transparent 70%),
-    linear-gradient(180deg, var(--night) 0%, var(--night2) 50%, var(--night) 100%);
+    radial-gradient(150mm 80mm at 50% 0%, rgba(255,214,150,.16), transparent 70%),
+    radial-gradient(130mm 130mm at 105% 55%, rgba(255,120,110,.10), transparent 70%),
+    radial-gradient(130mm 130mm at -5% 90%, rgba(20,0,4,.45), transparent 70%),
+    linear-gradient(180deg, var(--red-1) 0%, var(--red-2) 55%, var(--red-3) 100%);
 }
 .page:last-child { page-break-after: auto; break-after: auto; }
 .snow { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cover > .eyebrow, .cover > .title, .cover > .year, .cover > .lead, .cover > .ornament, .cover > .sections-list { position: relative; z-index: 1; }
 
 /* рамка */
-.frame { position: absolute; inset: 8mm; border: 0.3mm solid var(--line); border-radius: 4mm; pointer-events: none; }
+.frame { position: absolute; inset: 8mm; border: 0.3mm solid var(--line); border-radius: 4mm; }
 .frame::after { content: ''; position: absolute; inset: 1.6mm; border: 0.2mm solid var(--line-soft); border-radius: 3mm; }
 .corner { position: absolute; width: 9mm; height: 9mm; color: var(--gold); }
 .corner.tl { top: 11mm; left: 11mm; }
@@ -59,151 +60,121 @@ body {
 .corner.bl { bottom: 11mm; left: 11mm; transform: scaleY(-1); }
 .corner.br { bottom: 11mm; right: 11mm; transform: scale(-1,-1); }
 
-.gold-img { display: block; margin: 0 auto; }
-.gold-text {
-  background: var(--gold-grad);
-  -webkit-background-clip: text; background-clip: text;
-  color: transparent;
-}
+.gold-img { display: block; }
+.gold-text { color: var(--gold-hi); }
 
-.ornament { display: flex; align-items: center; justify-content: center; gap: 4mm; color: var(--gold); }
-.ornament::before, .ornament::after { content: ''; width: 34mm; height: 0.25mm; background: linear-gradient(90deg, transparent, rgba(216,180,106,.7)); }
-.ornament::after { transform: scaleX(-1); }
-.ornament svg { width: 30mm; height: 10mm; }
+.inner { position: absolute; inset: 15mm 17mm 15mm; display: flex; flex-direction: column; }
 
-/* ═══════════ ОБЛОЖКА ═══════════ */
-.cover {
-  display: flex; flex-direction: column; align-items: center;
-  text-align: center;
-  padding-top: 86mm;
-}
-.baubles { position: absolute; left: 0; right: 0; top: 0; height: 0; }
+/* ═══════════ ШАПКА (стр. 1) ═══════════ */
+.masthead { position: relative; text-align: center; padding-top: 1mm; }
+.mast-top { display: flex; align-items: flex-start; justify-content: space-between; min-height: 25mm; }
+.mast-top .logo { width: 40mm; }
+.mast-top .logo svg { width: 100%; height: auto; display: block; }
+.mast-top .order { text-align: right; font-size: 7.5pt; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); line-height: 1.6; }
+.mast-top .order b { display: block; font-family: var(--serif); font-size: 12pt; letter-spacing: .02em; text-transform: none; color: var(--gold-hi); font-weight: 600; }
+
+.baubles { position: absolute; left: 0; right: 0; top: -15mm; height: 0; }
 .bauble { position: absolute; top: 0; transform-origin: 50% 0; }
-.bauble .string { display: block; margin: 0 auto; width: 0.25mm; background: linear-gradient(180deg, rgba(216,180,106,0), rgba(216,180,106,.75)); }
+.bauble .string { display: block; margin: 0 auto; width: 0.25mm; background: linear-gradient(180deg, rgba(240,206,140,0), rgba(240,206,140,.8)); }
 .bauble svg { display: block; margin-top: -0.6mm; }
 
-.logo { position: absolute; top: 17mm; left: 50%; transform: translateX(-50%); width: 52mm; }
-.logo svg { width: 100%; height: auto; display: block; }
+.headline { margin-top: 0; display: flex; align-items: center; justify-content: center; gap: 9mm; }
+.headline .t1 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 40pt; line-height: 1; }
+.headline .yr { position: relative; font-family: var(--serif); font-weight: 800; font-size: 62pt; line-height: 1; letter-spacing: -.02em; }
+.headline .spark { position: absolute; width: 6mm; height: 6mm; }
+.headline .spark.s1 { top: -1mm; right: -5mm; }
+.headline .spark.s2 { bottom: 2mm; left: -4.5mm; width: 4mm; height: 4mm; }
 
-.eyebrow {
-  font-size: 8.5pt; font-weight: 600; letter-spacing: .4em; text-transform: uppercase;
-  color: var(--gold);
-  display: flex; align-items: center; gap: 4mm;
-}
-.eyebrow::before, .eyebrow::after { content: ''; width: 12mm; height: .25mm; background: linear-gradient(90deg, transparent, var(--gold)); }
-.eyebrow::after { transform: scaleX(-1); }
+.greet { margin-top: 1mm; display: flex; align-items: center; justify-content: center; gap: 4mm; color: var(--gold); }
+.greet::before, .greet::after { content: ''; flex: 1; height: .25mm; background: linear-gradient(90deg, transparent, rgba(240,206,140,.75)); }
+.greet::after { transform: scaleX(-1); }
+.greet span { font-family: var(--italic); font-style: italic; font-weight: 500; font-size: 15pt; color: var(--cream); white-space: nowrap; }
+.greet svg { width: 22mm; height: 7mm; flex: none; }
+.lead { margin-top: 1.2mm; font-family: var(--italic); font-style: italic; font-size: 12pt; color: var(--muted); }
 
-.title { margin-top: 7mm; font-family: var(--serif); font-weight: 400; line-height: .95; }
-.title .l1 { display: block; font-style: italic; font-size: 60pt; padding: 0 .12em; }
-.title .l2 { display: block; margin-top: 4mm; font-size: 30pt; font-weight: 600; letter-spacing: .34em; padding-left: .34em; }
-
-.year { position: relative; margin-top: 9mm; font-family: var(--serif); font-weight: 800; font-size: 150pt; line-height: .95; letter-spacing: -.02em; }
-.year .digits { position: relative; z-index: 1; display: block; }
-.year .ghost { position: absolute; inset: 0; color: transparent; -webkit-text-stroke: .3mm rgba(246,227,168,.28); transform: translate(.035em, .035em); }
-.year .spark { position: absolute; width: 9mm; height: 9mm; z-index: 2; }
-.year .spark.s1 { top: 8%; right: -5%; }
-.year .spark.s2 { bottom: 14%; left: -5%; width: 6mm; height: 6mm; }
-
-.lead {
-  margin-top: 6mm; max-width: 130mm;
-  font-family: var(--italic); font-style: italic; font-size: 17pt; line-height: 1.35;
-  color: rgba(243,234,219,.88);
-}
-.cover .ornament { margin-top: 10mm; }
-.sections-list {
-  margin-top: 8mm;
-  display: flex; gap: 3mm; flex-wrap: wrap; justify-content: center;
-  max-width: 150mm;
-}
-.sections-list span {
-  font-size: 7.5pt; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
-  color: var(--gold-hi);
-  padding: 2mm 3.6mm; border: .25mm solid var(--line); border-radius: 10mm;
-}
-.cover-foot {
-  position: absolute; left: 0; right: 0; bottom: 20mm;
-  display: flex; flex-direction: column; align-items: center; gap: 3mm;
-}
-.cover-foot .order { font-family: var(--italic); font-style: italic; font-size: 14pt; color: var(--cream); }
-.contacts { display: flex; gap: 7mm; font-size: 9pt; color: var(--gold); letter-spacing: .04em; }
-.contacts span { display: inline-flex; align-items: center; gap: 1.8mm; }
-.contacts svg { width: 3.6mm; height: 3.6mm; fill: currentColor; }
-
-/* ═══════════ СТРАНИЦЫ МЕНЮ ═══════════ */
-.inner { position: absolute; inset: 17mm 17mm 17mm 17mm; display: flex; flex-direction: column; }
+/* компактная шапка (стр. 2) */
 .run-head {
   display: flex; align-items: center; justify-content: space-between;
-  padding-bottom: 3.5mm; border-bottom: .25mm solid var(--line-soft);
+  padding-bottom: 3mm; border-bottom: .25mm solid var(--line-soft);
 }
-.run-head .brand { display: flex; align-items: center; gap: 3mm; }
-.run-head .brand svg { width: 34mm; height: auto; }
+.run-head .brand svg { width: 34mm; height: auto; display: block; }
 .run-head .rt { font-family: var(--italic); font-style: italic; font-size: 13pt; color: var(--gold-hi); }
 .run-head .rt b { font-family: var(--serif); font-style: normal; font-weight: 700; margin-left: 1.5mm; }
 
-.cols { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; padding-top: 7mm; align-content: start; }
-.col { display: flex; flex-direction: column; gap: 7mm; }
+/* ═══════════ РАЗДЕЛЫ ═══════════ */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; padding-top: 6mm; align-items: start; }
+.col { display: flex; flex-direction: column; gap: 6mm; }
 
 .course {
-  border: .25mm solid var(--line);
+  border: .3mm solid var(--line);
   border-radius: 3.5mm;
   overflow: hidden;
-  background: linear-gradient(180deg, rgba(22,36,59,.85), rgba(13,23,39,.9));
+  background: var(--card);
+  box-shadow: 0 2mm 6mm rgba(30,0,4,.35);
 }
 .course-head {
-  position: relative; height: 46mm;
+  position: relative; height: var(--head-h, 34mm);
   display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
-  text-align: center; padding-bottom: 4mm;
+  text-align: center; padding-bottom: 3mm;
 }
-.course-head img {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-}
+.course-head img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .course-head::before {
   content: ''; position: absolute; inset: 0; z-index: 1;
-  background: linear-gradient(180deg, rgba(10,18,32,.32) 0%, rgba(14,25,42,.5) 40%, rgba(19,31,51,.98) 100%);
+  background:
+    linear-gradient(180deg, rgba(90,10,20,.28) 0%, rgba(70,8,16,.5) 45%, rgba(52,6,13,.97) 100%);
 }
 .course-head > *:not(img) { position: relative; z-index: 2; }
-.numeral { font-family: var(--serif); font-style: italic; font-size: 8.5pt; color: var(--gold); letter-spacing: .3em; display: flex; align-items: center; gap: 2.5mm; }
-.numeral::before, .numeral::after { content: ''; width: 6mm; height: .25mm; background: var(--gold); opacity: .6; }
-.course-title { margin-top: 1mm; font-family: var(--serif); font-weight: 600; font-size: 23pt; line-height: 1.05; text-shadow: 0 1mm 4mm rgba(0,0,0,.6); }
-.course-tag { margin-top: .6mm; font-family: var(--italic); font-style: italic; font-size: 11.5pt; color: var(--gold-hi); }
+.numeral { font-family: var(--serif); font-style: italic; font-size: 8pt; color: var(--gold-hi); letter-spacing: .3em; display: flex; align-items: center; gap: 2.5mm; }
+.numeral::before, .numeral::after { content: ''; width: 6mm; height: .25mm; background: var(--gold); opacity: .7; }
+.course-title { margin-top: .6mm; font-family: var(--serif); font-weight: 600; font-size: 20pt; line-height: 1.05; text-shadow: 0 1mm 4mm rgba(0,0,0,.55); }
+.course-tag { margin-top: .4mm; font-family: var(--italic); font-style: italic; font-size: 11pt; color: var(--gold-hi); }
 
-.dishes { padding: 1.5mm 6mm 4mm; }
+.dishes { padding: 1mm 5.5mm 3mm; }
 .group {
-  margin: 3.6mm 0 .4mm;
+  margin: 2.6mm 0 0;
   display: flex; align-items: center; gap: 3mm;
-  font-family: var(--italic); font-style: italic; font-weight: 600; font-size: 12.5pt; color: var(--gold);
+  font-family: var(--italic); font-style: italic; font-weight: 600; font-size: 12pt; color: var(--gold-hi);
 }
 .group::after { content: ''; flex: 1; height: .25mm; background: linear-gradient(90deg, var(--line), transparent); }
 .dish {
   display: flex; align-items: baseline; gap: 2mm;
-  padding: 3.1mm 0;
+  padding: var(--row-pad, 2.5mm) 0;
   border-bottom: .2mm solid var(--line-soft);
 }
 .dish:last-child { border-bottom: 0; }
-.dish-name { font-family: var(--serif); font-size: 11pt; line-height: 1.25; color: var(--cream); position: relative; }
+.dish-name { font-family: var(--serif); font-size: 10.5pt; line-height: 1.25; color: var(--cream); position: relative; }
 .dish.sub .dish-name { padding-left: 3.4mm; }
-.dish.sub .dish-name::before { content: '◆'; position: absolute; left: 0; top: .45em; font-size: 4.5pt; color: var(--gold-lo); }
+.dish.sub .dish-name::before { content: '◆'; position: absolute; left: 0; top: .45em; font-size: 4.5pt; color: var(--gold); }
 .dish-name small { display: block; font-family: var(--italic); font-style: italic; font-size: 9.5pt; color: var(--muted); }
-.dish-dots { flex: 1; min-width: 3mm; border-bottom: .3mm dotted rgba(216,180,106,.5); transform: translateY(-1.2mm); }
-.dish-unit { font-family: var(--italic); font-style: italic; font-size: 10.5pt; color: var(--muted); white-space: nowrap; }
-.dish-price { font-family: var(--serif); font-weight: 600; font-size: 11pt; color: var(--gold-hi); white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; min-width: 15mm; text-align: right; }
+.dish-dots { flex: 1; min-width: 3mm; border-bottom: .3mm dotted rgba(240,206,140,.6); transform: translateY(-1.2mm); }
+.dish-unit { font-family: var(--italic); font-style: italic; font-size: 10pt; color: var(--muted); white-space: nowrap; }
+.dish-price { font-family: var(--serif); font-weight: 600; font-size: 10.5pt; color: var(--gold-hi); white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; min-width: 15mm; text-align: right; }
 .dish-price .cur { font-size: .82em; color: var(--gold); margin-left: .6mm; }
 
-/* финал на последней странице */
-.finale { margin-top: auto; text-align: center; padding-top: 6mm; }
-.finale .bon { margin-top: 3mm; font-family: var(--serif); font-style: italic; font-size: 34pt; line-height: 1.1; }
+.page.p2 { --head-h: 54mm; --row-pad: 3.7mm; }
+
+/* финал (стр. 2) */
+.finale { margin-top: auto; text-align: center; }
+.ornament { display: flex; align-items: center; justify-content: center; gap: 4mm; color: var(--gold); }
+.ornament::before, .ornament::after { content: ''; width: 34mm; height: 0.25mm; background: linear-gradient(90deg, transparent, rgba(240,206,140,.75)); }
+.ornament::after { transform: scaleX(-1); }
+.ornament svg { width: 30mm; height: 10mm; }
+.finale .bon { margin-top: 2mm; font-family: var(--serif); font-style: italic; font-size: 34pt; line-height: 1.1; display: flex; justify-content: center; }
 .finale .wish { margin-top: 1mm; font-family: var(--italic); font-style: italic; font-size: 14pt; }
-.how { margin-top: 6mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; text-align: left; }
-.how div { padding: 4mm; border: .25mm solid var(--line-soft); border-radius: 3mm; background: rgba(255,255,255,.025); }
-.how b { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 15pt; color: var(--gold); line-height: 1; }
-.how span { display: block; margin-top: 2mm; font-size: 8pt; line-height: 1.55; color: rgba(243,234,219,.82); }
-.finale .contacts { justify-content: center; margin-top: 6mm; }
+.how { margin-top: 5mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; text-align: left; }
+.how div { padding: 4mm; border: .25mm solid var(--line-soft); border-radius: 3mm; background: rgba(40,4,10,.35); }
+.how b { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 15pt; color: var(--gold-hi); line-height: 1; }
+.how span { display: block; margin-top: 2mm; font-size: 8pt; line-height: 1.55; color: rgba(251,241,227,.88); }
+.contacts { display: flex; gap: 7mm; justify-content: center; margin-top: 5mm; font-size: 9pt; color: var(--gold-hi); letter-spacing: .04em; }
+.contacts span { display: inline-flex; align-items: center; gap: 1.8mm; }
+.contacts svg { width: 3.6mm; height: 3.6mm; fill: currentColor; }
 
 .run-foot {
-  margin-top: 5mm; padding-top: 3mm; border-top: .25mm solid var(--line-soft);
+  margin-top: auto; padding-top: 2.6mm; border-top: .25mm solid var(--line-soft);
   display: flex; justify-content: space-between;
-  font-size: 7pt; letter-spacing: .26em; text-transform: uppercase; color: rgba(168,157,140,.8);
+  font-size: 7pt; letter-spacing: .26em; text-transform: uppercase; color: rgba(224,191,174,.85);
 }
+.finale + .run-foot { margin-top: 5mm; }
 </style>
 </head>
 <body>
@@ -211,12 +182,11 @@ body {
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f6e3a8"/><stop offset=".45" stop-color="#d8b46a"/><stop offset="1" stop-color="#8e6a2e"/>
+      <stop offset="0" stop-color="#fbe9b6"/><stop offset=".45" stop-color="#e0be78"/><stop offset="1" stop-color="#9a7535"/>
     </linearGradient>
-    <radialGradient id="b-gold" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff4cf"/><stop offset=".35" stop-color="#e0bc70"/><stop offset=".8" stop-color="#8e6a2e"/><stop offset="1" stop-color="#5a4119"/></radialGradient>
-    <radialGradient id="b-wine" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f0a0a0"/><stop offset=".3" stop-color="#b8434b"/><stop offset=".8" stop-color="#5e1c22"/><stop offset="1" stop-color="#3a0f14"/></radialGradient>
-    <radialGradient id="b-pearl" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#e9e1d2"/><stop offset=".85" stop-color="#8c8676"/><stop offset="1" stop-color="#4c473d"/></radialGradient>
-    <radialGradient id="b-night" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#6c86b0"/><stop offset=".35" stop-color="#26406a"/><stop offset=".85" stop-color="#0d1a30"/><stop offset="1" stop-color="#060d1a"/></radialGradient>
+    <radialGradient id="b-gold" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff4cf"/><stop offset=".35" stop-color="#e6c47a"/><stop offset=".8" stop-color="#93702f"/><stop offset="1" stop-color="#5a4119"/></radialGradient>
+    <radialGradient id="b-pearl" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#f1e8d9"/><stop offset=".85" stop-color="#a39a88"/><stop offset="1" stop-color="#5c564a"/></radialGradient>
+    <radialGradient id="b-emerald" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#9fd8b4"/><stop offset=".35" stop-color="#2f7a52"/><stop offset=".85" stop-color="#0f3b25"/><stop offset="1" stop-color="#062014"/></radialGradient>
 
     <symbol id="sparkle" viewBox="0 0 40 40">
       <path d="M20 0 C21.6 14 26 18.4 40 20 C26 21.6 21.6 26 20 40 C18.4 26 14 21.6 0 20 C14 18.4 18.4 14 20 0Z" fill="url(#g-gold)"/>
@@ -241,13 +211,13 @@ body {
       <circle cx="1" cy="29" r="1.3" fill="currentColor"/><circle cx="29" cy="1" r="1.3" fill="currentColor"/>
     </symbol>
     <symbol id="logo" viewBox="0 0 300 110">
-      <circle cx="55" cy="55" r="48" fill="none" stroke="#d8b46a" stroke-width="1.4"/>
-      <circle cx="55" cy="55" r="43" fill="none" stroke="#d8b46a" stroke-width="0.6" opacity=".6"/>
-      <text x="55" y="73" font-family="Playfair Display, Georgia, serif" font-size="52" font-weight="700" fill="#e3c27e" text-anchor="middle" font-style="italic">SC</text>
-      <text x="118" y="42" font-family="Playfair Display, Georgia, serif" font-size="26" font-weight="600" fill="#f3eadb" letter-spacing="1">Samal</text>
-      <text x="118" y="70" font-family="Playfair Display, Georgia, serif" font-size="26" fill="#d8b46a" letter-spacing="1" font-style="italic">chef</text>
-      <line x1="118" y1="78" x2="295" y2="78" stroke="#d8b46a" stroke-width="0.7" opacity=".7"/>
-      <text x="118" y="92" font-family="Manrope, sans-serif" font-size="9" fill="#a89d8c" letter-spacing="4">ДОМАШНЯЯ КУХНЯ</text>
+      <circle cx="55" cy="55" r="48" fill="none" stroke="#e0be78" stroke-width="1.4"/>
+      <circle cx="55" cy="55" r="43" fill="none" stroke="#e0be78" stroke-width="0.6" opacity=".6"/>
+      <text x="55" y="73" font-family="Playfair Display, Georgia, serif" font-size="52" font-weight="700" fill="#f0d08e" text-anchor="middle" font-style="italic">SC</text>
+      <text x="118" y="42" font-family="Playfair Display, Georgia, serif" font-size="26" font-weight="600" fill="#fbf1e3" letter-spacing="1">Samal</text>
+      <text x="118" y="70" font-family="Playfair Display, Georgia, serif" font-size="26" fill="#e0be78" letter-spacing="1" font-style="italic">chef</text>
+      <line x1="118" y1="78" x2="295" y2="78" stroke="#e0be78" stroke-width="0.7" opacity=".7"/>
+      <text x="118" y="92" font-family="Manrope, sans-serif" font-size="9" fill="#e0bfae" letter-spacing="4">ДОМАШНЯЯ КУХНЯ</text>
     </symbol>
     <symbol id="wa" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></symbol>
     <symbol id="ig" viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.64-.07-4.85s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></symbol>
@@ -255,73 +225,58 @@ body {
   </defs>
 </svg>
 
-<!-- ═══════════ 1. ОБЛОЖКА ═══════════ -->
-<section class="page cover">
-  <svg class="snow" data-seed="7" data-flakes="150" data-stars="190"></svg>
-  <div class="baubles" id="baubles"></div>
+<!-- ═══════════ СТРАНИЦА 1: шапка + начало меню ═══════════ -->
+<section class="page p1">
+  <svg class="snow" data-seed="7" data-flakes="110" data-stars="120"></svg>
   <div class="frame"></div>
   <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg>
   <svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
 
-  <div class="logo"><svg viewBox="0 0 300 110"><use href="#logo"/></svg></div>
-
-  <div class="eyebrow">Samalchef · праздничный стол</div>
-  <h1 class="title">
-    <span class="l1 gold-text">Новогоднее</span>
-    <span class="l2">МЕНЮ</span>
-  </h1>
-  <div class="year">
-    <span class="digits gold-text">2027</span>
-        <svg class="spark s1"><use href="#sparkle"/></svg>
-    <svg class="spark s2"><use href="#sparkle"/></svg>
-  </div>
-  <p class="lead">Праздничный стол без суеты на кухне — мы приготовим, а вы встречайте Новый год с близкими.</p>
-  <div class="ornament"><svg viewBox="0 0 120 40"><use href="#horns"/></svg></div>
-  <div class="sections-list" id="sectionsList"></div>
-
-  <div class="cover-foot">
-    <div class="order">Заказы принимаем в WhatsApp</div>
-    <div class="contacts" data-contacts></div>
-  </div>
-</section>
-
-<!-- ═══════════ 2. МЕНЮ ═══════════ -->
-<section class="page">
-  <svg class="snow" data-seed="21" data-flakes="70" data-stars="90"></svg>
-  <div class="frame"></div>
-  <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg>
-  <svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
   <div class="inner">
-    <div class="run-head">
-      <div class="brand"><svg viewBox="0 0 300 110"><use href="#logo"/></svg></div>
-      <div class="rt">Новогоднее меню <b>2027</b></div>
-    </div>
+    <header class="masthead">
+      <div class="baubles" id="baubles"></div>
+      <div class="mast-top">
+        <div class="logo"><svg viewBox="0 0 300 110"><use href="#logo"/></svg></div>
+        <div class="order">Заказ в WhatsApp<b>+7 701 978 94 99</b></div>
+      </div>
+      <div class="headline">
+        <span class="t1 gold-text">Новогоднее меню</span>
+        <span class="yr"><span class="gold-text" data-ghost>2027</span><svg class="spark s1"><use href="#sparkle"/></svg><svg class="spark s2"><use href="#sparkle"/></svg></span>
+      </div>
+      <div class="greet"><span>С наступающим Новым 2027 годом!</span></div>
+      <div class="lead">Праздничный стол без суеты на кухне — мы приготовим, а вы встречайте Новый год с близкими.</div>
+    </header>
+
     <div class="cols">
       <div class="col" data-courses="salaty,zakuski"></div>
       <div class="col" data-courses="osnovnye"></div>
     </div>
-    <div class="run-foot"><span>Samalchef · домашняя кухня</span><span>+7 701 978 94 99</span></div>
+
+    <div class="run-foot"><span>Samalchef · домашняя кухня</span><span>@samalchef · +7 701 978 94 99</span></div>
   </div>
 </section>
 
-<!-- ═══════════ 3. МЕНЮ + ФИНАЛ ═══════════ -->
-<section class="page">
-  <svg class="snow" data-seed="42" data-flakes="70" data-stars="90"></svg>
+<!-- ═══════════ СТРАНИЦА 2: продолжение + финал ═══════════ -->
+<section class="page p2">
+  <svg class="snow" data-seed="42" data-flakes="80" data-stars="90"></svg>
   <div class="frame"></div>
   <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg>
   <svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
+
   <div class="inner">
     <div class="run-head">
       <div class="brand"><svg viewBox="0 0 300 110"><use href="#logo"/></svg></div>
       <div class="rt">Новогоднее меню <b>2027</b></div>
     </div>
-    <div class="cols" style="flex: none">
+
+    <div class="cols">
       <div class="col" data-courses="deserty"></div>
       <div class="col" data-courses="polufabrikaty"></div>
     </div>
+
     <div class="finale">
       <div class="ornament"><svg viewBox="0 0 120 40"><use href="#horns"/></svg></div>
-      <div class="bon gold-text">Приятного аппетита!</div>
+      <div class="bon"><span class="gold-text">Приятного аппетита!</span></div>
       <div class="wish">и счастливого Нового 2027 года</div>
       <div class="how">
         <div><b>i.</b><span>Выберите блюда и количество из этого меню.</span></div>
@@ -330,14 +285,15 @@ body {
       </div>
       <div class="contacts" data-contacts></div>
     </div>
-    <div class="run-foot"><span>Samalchef · домашняя кухня</span><span>+7 701 978 94 99</span></div>
+
+    <div class="run-foot"><span>Samalchef · домашняя кухня</span><span>samalchef.zh@gmail.com</span></div>
   </div>
 </section>
 
 <script src="../newyear-menu.js"></script>
 <script>
 (function () {
-  var ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+  var ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function price(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
 
@@ -368,9 +324,6 @@ body {
     });
   });
 
-  /* список разделов на обложке */
-  document.getElementById('sectionsList').innerHTML = MENU.map(function (c) { return '<span>' + esc(c.title) + '</span>'; }).join('');
-
   /* контакты */
   var C = '<span><svg><use href="#ig"/></svg>@samalchef</span>' +
           '<span><svg><use href="#wa"/></svg>+7 701 978 94 99</span>' +
@@ -384,36 +337,36 @@ body {
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     svg.setAttribute('preserveAspectRatio', 'none');
     for (var i = 0; i < +svg.dataset.stars; i++) {
-      var gold = r() < .2;
-      out += '<circle cx="' + (r() * W).toFixed(1) + '" cy="' + (r() * H).toFixed(1) + '" r="' + (.12 + r() * .28).toFixed(2) +
-             '" fill="' + (gold ? '#f6e3a8' : '#dfe6f3') + '" opacity="' + (.3 + r() * .6).toFixed(2) + '"/>';
+      out += '<circle cx="' + (r() * W).toFixed(1) + '" cy="' + (r() * H).toFixed(1) + '" r="' + (.12 + r() * .26).toFixed(2) +
+             '" fill="#ffe7b0" opacity="' + (.3 + r() * .5).toFixed(2) + '"/>';
     }
     for (var j = 0; j < +svg.dataset.flakes; j++) {
       var z = r();
-      out += '<circle cx="' + (r() * W).toFixed(1) + '" cy="' + (r() * H).toFixed(1) + '" r="' + (.2 + z * .75).toFixed(2) +
-             '" fill="#fff" opacity="' + (.18 + z * .55).toFixed(2) + '"/>';
+      out += '<circle cx="' + (r() * W).toFixed(1) + '" cy="' + (r() * H).toFixed(1) + '" r="' + (.2 + z * .7).toFixed(2) +
+             '" fill="#fff" opacity="' + (.14 + z * .45).toFixed(2) + '"/>';
     }
-    for (var k = 0; k < 6; k++) {   // искорки-крестики
+    for (var k = 0; k < 6; k++) {
       var x = r() * W, y = r() * H, s = 1 + r() * 1.6;
-      out += '<path d="M' + (x - s) + ' ' + y + 'H' + (x + s) + 'M' + x + ' ' + (y - s) + 'V' + (y + s) + '" stroke="#f6e3a8" stroke-width=".18" opacity=".8"/>';
+      out += '<path d="M' + (x - s) + ' ' + y + 'H' + (x + s) + 'M' + x + ' ' + (y - s) + 'V' + (y + s) + '" stroke="#ffe7b0" stroke-width=".18" opacity=".8"/>';
     }
     svg.innerHTML = out;
   });
 
-  /* шары на обложке (мм) */
+  /* шары в шапке (мм от левого края блока .inner) */
   var B = [
-    { x: 14,  len: 34, size: 15, fill: 'url(#b-wine)',  rot: -2 },
-    { x: 32,  len: 58, size: 20, fill: 'url(#b-gold)',  rot: 1.5 },
-    { x: 52,  len: 22, size: 11, fill: 'url(#b-pearl)', rot: -1 },
-    { x: 158, len: 26, size: 12, fill: 'url(#b-night)', rot: 2 },
-    { x: 178, len: 64, size: 19, fill: 'url(#b-wine)',  rot: -1.5 },
-    { x: 196, len: 38, size: 14, fill: 'url(#b-gold)',  rot: 2.5 }
+    { x: 58,  len: 5,  size: 7,   fill: 'url(#b-gold)',    rot: -2 },
+    { x: 69,  len: 11, size: 9,   fill: 'url(#b-pearl)',   rot: 1.5 },
+    { x: 79,  len: 3,  size: 6,   fill: 'url(#b-emerald)', rot: -1 },
+    { x: 88,  len: 9,  size: 10,  fill: 'url(#b-gold)',    rot: 0 },
+    { x: 97,  len: 3,  size: 6,   fill: 'url(#b-emerald)', rot: 1 },
+    { x: 107, len: 11, size: 9,   fill: 'url(#b-pearl)',   rot: -1.5 },
+    { x: 118, len: 5,  size: 7,   fill: 'url(#b-gold)',    rot: 2.5 }
   ];
   var bh = document.getElementById('baubles');
   B.forEach(function (b) {
     bh.insertAdjacentHTML('beforeend',
       '<div class="bauble" style="left:' + (b.x - b.size / 2) + 'mm;transform:rotate(' + b.rot + 'deg)">' +
-        '<span class="string" style="height:' + b.len + 'mm"></span>' +
+        '<span class="string" style="height:' + (b.len + 15) + 'mm"></span>' +
         '<svg viewBox="0 0 60 74" style="width:' + b.size + 'mm;height:' + (b.size * 74 / 60) + 'mm">' +
           '<rect x="24" y="0" width="12" height="9" rx="2" fill="url(#g-gold)"/>' +
           '<circle cx="30" cy="40" r="28" fill="' + b.fill + '"/>' +
@@ -436,20 +389,20 @@ body {
     x.font = font;
     var m = x.measureText(text);
     var asc = m.actualBoundingBoxAscent, desc = m.actualBoundingBoxDescent;
-    var pad = fs * .14, gx = opt.ghost ? fs * .035 : 0;
+    var pad = fs * .14, gx = opt.ghost ? fs * .04 : 0;
     var w = Math.ceil(m.actualBoundingBoxLeft + m.actualBoundingBoxRight + pad * 2 + gx);
     var h = Math.ceil(asc + desc + pad * 2 + gx);
     c.width = w * S; c.height = h * S;
     x.scale(S, S); x.font = font;
     var ox = pad + m.actualBoundingBoxLeft, oy = pad + asc;
     if (opt.ghost) {
-      x.strokeStyle = 'rgba(246,227,168,.28)'; x.lineWidth = Math.max(.8, fs * .006);
+      x.strokeStyle = 'rgba(255,231,176,.4)'; x.lineWidth = Math.max(.7, fs * .008);
       x.strokeText(text, ox + gx, oy + gx);
     }
     var g = x.createLinearGradient(0, 0, w, h * .35);
-    [[0, '#a8803d'], [.22, '#d8b46a'], [.4, '#f6e3a8'], [.55, '#e0bf78'], [.64, '#fff3cf'], [.78, '#c9a15a'], [1, '#e9c983']]
+    [[0, '#c69a4c'], [.22, '#eccb85'], [.4, '#fff1c4'], [.55, '#efd08e'], [.64, '#fff7dc'], [.78, '#dcb466'], [1, '#f3d898']]
       .forEach(function (s) { g.addColorStop(s[0], s[1]); });
-    if (opt.glow) { x.shadowColor = 'rgba(216,180,106,.35)'; x.shadowBlur = fs * .12; }
+    x.shadowColor = 'rgba(40,0,6,.45)'; x.shadowBlur = fs * .08; x.shadowOffsetY = fs * .03;
     x.fillStyle = g;
     x.fillText(text, ox, oy);
     var img = new Image();
@@ -457,22 +410,20 @@ body {
     img.alt = text;
     img.src = c.toDataURL('image/png');
     img.style.width = w + 'px'; img.style.height = h + 'px';
-    img.style.marginTop = (-pad) + 'px'; img.style.marginBottom = (-pad - gx) + 'px';
+    img.style.margin = (-pad) + 'px ' + (-pad) + 'px ' + (-pad - gx) + 'px';
     el.classList.remove('gold-text');
     el.textContent = '';
     el.appendChild(img);
   }
 
   document.fonts.ready.then(function () {
-    var jobs = [];
-    document.querySelectorAll('.gold-text').forEach(function (el) {
+    return Promise.all([].map.call(document.querySelectorAll('.gold-text'), function (el) {
       var cs = getComputedStyle(el);
-      jobs.push(document.fonts.load(cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily, el.textContent));
-    });
-    return Promise.all(jobs);
+      return document.fonts.load(cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily, el.textContent);
+    }));
   }).then(function () {
     document.querySelectorAll('.gold-text').forEach(function (el) {
-      goldify(el, el.classList.contains('digits') ? { ghost: true, glow: true } : {});
+      goldify(el, { ghost: el.hasAttribute('data-ghost') });
     });
     document.body.dataset.ready = '1';
   });
