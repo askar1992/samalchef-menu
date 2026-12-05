@@ -179,7 +179,7 @@ body {
 
 /* ═══════════ ТЕМА «МАТОВОЕ ЗОЛОТО» (?theme=gold) ═══════════ */
 body.theme-gold {
-  --card:   rgba(255,249,236,.42);
+  --card:   rgba(255,247,226,.5);
   --gold:   #8c5e34;
   --gold-hi:#6e2a24;
   --cream:  #3a2418;
@@ -194,21 +194,27 @@ body.theme-gold {
     radial-gradient(160mm 90mm at 50% 0%, rgba(255,247,228,.45), transparent 70%),
     radial-gradient(140mm 140mm at 105% 60%, rgba(255,240,210,.18), transparent 70%),
     radial-gradient(140mm 140mm at -5% 95%, rgba(120,80,30,.16), transparent 70%),
-    linear-gradient(180deg, #dcc493 0%, #d0b27c 55%, #c3a06a 100%);
+    linear-gradient(180deg, #e2c27a 0%, #d3a956 55%, #c1913f 100%);
+}
+.theme-gold .page::before {   /* атласный отлив */
+  content: ''; position: absolute; inset: 0;
+  background:
+    linear-gradient(118deg, transparent 22%, rgba(255,246,214,.26) 38%, transparent 52%),
+    linear-gradient(118deg, transparent 58%, rgba(255,246,214,.16) 70%, transparent 80%);
 }
 .theme-gold .frame, .theme-gold .corner { opacity: .55; }
-.theme-gold .baubles { opacity: .6; }
+.theme-gold .baubles { opacity: .78; }
 .theme-gold .bauble .string { background: linear-gradient(180deg, rgba(110,70,35,0), rgba(110,70,35,.5)); }
-.theme-gold .snow { opacity: .7; }
+.theme-gold .snow { opacity: 1; }
 .theme-gold .headline .t1 { color: #5a2a1e; }
 .theme-gold .headline .yr .gold-text { color: #6e2a24; }
-.theme-gold .headline .spark { opacity: .45; }
+.theme-gold .headline .spark { opacity: .8; }
 .theme-gold .greet::before, .theme-gold .greet::after,
 .theme-gold .ornament::before, .theme-gold .ornament::after { background: linear-gradient(90deg, transparent, rgba(110,70,35,.45)); }
 .theme-gold .ornament { opacity: .7; }
 .theme-gold .course { box-shadow: 0 1.5mm 5mm rgba(90,60,20,.14); }
 .theme-gold .course-head::before {
-  background: linear-gradient(180deg, rgba(235,220,190,.1) 0%, rgba(236,222,193,.55) 50%, rgba(233,217,184,.97) 100%);
+  background: linear-gradient(180deg, rgba(240,220,175,.1) 0%, rgba(240,222,180,.55) 50%, rgba(238,215,165,.97) 100%);
 }
 .theme-gold .course-title { text-shadow: 0 0 2mm rgba(255,248,232,.9), 0 0 5mm rgba(255,248,232,.7); }
 .theme-gold .numeral, .theme-gold .course-tag { color: #6e2a24; }
@@ -228,6 +234,7 @@ body.theme-gold {
     </linearGradient>
     <radialGradient id="b-gold" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff4cf"/><stop offset=".35" stop-color="#e6c47a"/><stop offset=".8" stop-color="#93702f"/><stop offset="1" stop-color="#5a4119"/></radialGradient>
     <radialGradient id="b-pearl" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#f1e8d9"/><stop offset=".85" stop-color="#a39a88"/><stop offset="1" stop-color="#5c564a"/></radialGradient>
+    <radialGradient id="bokeh"><stop offset="0" stop-color="#fffaf0" stop-opacity=".55"/><stop offset=".6" stop-color="#fff3d6" stop-opacity=".12"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient>
     <radialGradient id="b-rose" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#f3d3c8"/><stop offset=".4" stop-color="#b86a62"/><stop offset=".85" stop-color="#7a3530"/><stop offset="1" stop-color="#4f201d"/></radialGradient>
     <radialGradient id="b-emerald" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#9fd8b4"/><stop offset=".35" stop-color="#2f7a52"/><stop offset=".85" stop-color="#0f3b25"/><stop offset="1" stop-color="#062014"/></radialGradient>
 
@@ -394,6 +401,19 @@ body.theme-gold {
     for (var k = 0; k < 6; k++) {
       var x = r() * W, y = r() * H, s = 1 + r() * 1.6;
       out += '<path d="M' + (x - s) + ' ' + y + 'H' + (x + s) + 'M' + x + ' ' + (y - s) + 'V' + (y + s) + '" stroke="' + (GOLD ? '#fff8e8' : '#ffe7b0') + '" stroke-width=".18" opacity=".8"/>';
+    }
+    if (GOLD) {
+      for (var b = 0; b < 26; b++) {   // боке
+        out += '<circle cx="' + (r() * W).toFixed(1) + '" cy="' + (r() * H).toFixed(1) + '" r="' + (1.5 + r() * 5).toFixed(1) +
+               '" fill="url(#bokeh)" opacity="' + (.35 + r() * .5).toFixed(2) + '"/>';
+      }
+      for (var q = 0; q < 55; q++) {   // искорки
+        var sx = r() * W, sy = r() * H, sz = .5 + Math.pow(r(), 2.2) * 2.4, k2 = .1 * sz;
+        out += '<path d="M' + sx + ' ' + (sy - sz) + 'Q' + (sx + k2) + ' ' + (sy - k2) + ' ' + (sx + sz) + ' ' + sy +
+               'Q' + (sx + k2) + ' ' + (sy + k2) + ' ' + sx + ' ' + (sy + sz) + 'Q' + (sx - k2) + ' ' + (sy + k2) + ' ' + (sx - sz) + ' ' + sy +
+               'Q' + (sx - k2) + ' ' + (sy - k2) + ' ' + sx + ' ' + (sy - sz) + 'Z" fill="#fffbea" opacity="' + (.45 + r() * .5).toFixed(2) + '"/>';
+        if (sz > 1.4) out += '<circle cx="' + sx + '" cy="' + sy + '" r="' + (sz * .9).toFixed(2) + '" fill="url(#bokeh)" opacity=".7"/>';
+      }
     }
     svg.innerHTML = out;
   });
