@@ -111,7 +111,6 @@ body {
   border-radius: 3.5mm;
   overflow: hidden;
   background: var(--card);
-  box-shadow: 0 2mm 6mm rgba(30,0,4,.35);
 }
 .course-head {
   position: relative; height: var(--head-h, 34mm);
@@ -127,7 +126,7 @@ body {
 .course-head > *:not(img) { position: relative; z-index: 2; }
 .numeral { font-family: var(--serif); font-style: italic; font-size: 8pt; color: var(--gold-hi); letter-spacing: .3em; display: flex; align-items: center; gap: 2.5mm; }
 .numeral::before, .numeral::after { content: ''; width: 6mm; height: .25mm; background: var(--gold); opacity: .7; }
-.course-title { margin-top: .6mm; font-family: var(--serif); font-weight: 600; font-size: 20pt; line-height: 1.05; text-shadow: 0 1mm 4mm rgba(0,0,0,.55); }
+.course-title { margin-top: .6mm; font-family: var(--serif); font-weight: 600; font-size: 20pt; line-height: 1.05; }
 .course-tag { margin-top: .4mm; font-family: var(--italic); font-style: italic; font-size: 11pt; color: var(--gold-hi); }
 
 .dishes { padding: 1mm 5.5mm 3mm; }
@@ -236,11 +235,9 @@ body.theme-gold {
 .theme-gold .greet::before, .theme-gold .greet::after,
 .theme-gold .ornament::before, .theme-gold .ornament::after { background: linear-gradient(90deg, transparent, rgba(110,70,35,.45)); }
 .theme-gold .ornament { opacity: .7; }
-.theme-gold .course { box-shadow: 0 1.5mm 5mm rgba(90,60,20,.14); }
 .theme-gold .course-head::before {
-  background: linear-gradient(180deg, rgba(240,220,175,.1) 0%, rgba(240,222,180,.55) 50%, rgba(238,215,165,.97) 100%);
+  background: linear-gradient(180deg, rgba(240,220,175,.08) 0%, rgba(240,222,180,.5) 38%, rgba(239,217,170,.88) 62%, rgba(238,215,165,.98) 100%);
 }
-.theme-gold .course-title { text-shadow: 0 0 2mm rgba(255,248,232,.9), 0 0 5mm rgba(255,248,232,.7); }
 .theme-gold .numeral, .theme-gold .course-tag { color: #6e2a24; }
 .theme-gold .dish-dots { border-bottom-color: rgba(110,70,35,.4); }
 .theme-gold .how div { background: rgba(255,249,236,.32); }
@@ -411,6 +408,14 @@ body.theme-gold {
 
   /* снег и звёзды — детерминированно, чтобы PDF всегда был одинаковым */
   function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+  // мягкое пятно света — концентрические круги без градиента (надёжно в любом PDF-просмотрщике)
+  function bokeh(x, y, R, k) {
+    var o = '';
+    [[1, .05], [.75, .07], [.5, .1], [.28, .14]].forEach(function (c) {
+      o += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (R * c[0]).toFixed(2) + '" fill="#fffaf0" fill-opacity="' + (c[1] * k).toFixed(3) + '"/>';
+    });
+    return o;
+  }
   document.querySelectorAll('svg.snow').forEach(function (svg) {
     var r = rng(+svg.dataset.seed), W = 210, H = 297, out = '';
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
@@ -430,15 +435,14 @@ body.theme-gold {
     }
     if (GOLD) {
       for (var b = 0; b < 26; b++) {   // боке
-        out += '<circle cx="' + (r() * W).toFixed(1) + '" cy="' + (r() * H).toFixed(1) + '" r="' + (1.5 + r() * 5).toFixed(1) +
-               '" fill="url(#bokeh)" opacity="' + (.35 + r() * .5).toFixed(2) + '"/>';
+        out += bokeh(r() * W, r() * H, 1.5 + r() * 5, .35 + r() * .5);
       }
       for (var q = 0; q < 55; q++) {   // искорки
         var sx = r() * W, sy = r() * H, sz = .5 + Math.pow(r(), 2.2) * 2.4, k2 = .1 * sz;
         out += '<path d="M' + sx + ' ' + (sy - sz) + 'Q' + (sx + k2) + ' ' + (sy - k2) + ' ' + (sx + sz) + ' ' + sy +
                'Q' + (sx + k2) + ' ' + (sy + k2) + ' ' + sx + ' ' + (sy + sz) + 'Q' + (sx - k2) + ' ' + (sy + k2) + ' ' + (sx - sz) + ' ' + sy +
                'Q' + (sx - k2) + ' ' + (sy - k2) + ' ' + sx + ' ' + (sy - sz) + 'Z" fill="#fffbea" opacity="' + (.45 + r() * .5).toFixed(2) + '"/>';
-        if (sz > 1.4) out += '<circle cx="' + sx + '" cy="' + sy + '" r="' + (sz * .9).toFixed(2) + '" fill="url(#bokeh)" opacity=".7"/>';
+        if (sz > 1.4) out += bokeh(sx, sy, sz * .9, .7);
       }
     }
     svg.innerHTML = out;
