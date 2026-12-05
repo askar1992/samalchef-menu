@@ -177,6 +177,30 @@ body {
 }
 .finale + .run-foot { margin-top: 5mm; }
 
+/* ═══════════ КРАСНАЯ ТЕМА: без фото, декор приглушён ═══════════ */
+.no-photo .course-head {
+  height: auto; padding: 5.5mm 0 4mm;
+  background: linear-gradient(180deg, rgba(255,214,150,.07), rgba(255,214,150,0));
+  border-bottom: .25mm solid var(--line-soft);
+}
+.no-photo .course-head::before { display: none; }
+.no-photo .course-head::after {
+  content: '◆'; position: absolute; left: 50%; bottom: -1.6mm; transform: translateX(-50%);
+  font-size: 5pt; line-height: 1; color: var(--gold); background: #4c0911; padding: 0 1.6mm; z-index: 3;
+}
+.no-photo .course-title { font-size: 22pt; text-shadow: none; }
+.no-photo .dish-name, .no-photo .dish-price { font-size: 11.5pt; }
+.no-photo .dish-unit { font-size: 10.5pt; }
+.no-photo .page.p1 { --row-pad: 3.6mm; }
+.no-photo .page.p2 { --row-pad: 4.2mm; }
+.no-photo .cols { padding-top: 8mm; }
+.no-photo .col { gap: 8mm; }
+.theme-red .snow { opacity: .45; }
+.theme-red .baubles { opacity: .55; }
+.theme-red .frame, .theme-red .corner { opacity: .55; }
+.theme-red .headline .spark { opacity: .55; }
+.theme-red .ornament { opacity: .75; }
+
 /* ═══════════ ТЕМА «МАТОВОЕ ЗОЛОТО» (?theme=gold) ═══════════ */
 body.theme-gold {
   --card:   rgba(255,247,226,.5);
@@ -346,6 +370,8 @@ body.theme-gold {
   var THEME = new URLSearchParams(location.search).get('theme') || 'red';
   document.body.classList.add('theme-' + THEME);
   var GOLD = THEME === 'gold';
+  var PHOTOS = GOLD;                       // в красной теме — без фото
+  if (!PHOTOS) document.body.classList.add('no-photo');
   var ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function price(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
@@ -359,7 +385,7 @@ body.theme-gold {
       var c = byId[id];
       if (!c) return;
       var html = '<div class="course"><div class="course-head">' +
-        (c.img ? '<img src="../' + c.img + '" alt="">' : '') +
+        (c.img && PHOTOS ? '<img src="../' + c.img + '" alt="">' : '') +
         '<span class="numeral">' + c.n + '</span>' +
         '<div class="course-title">' + esc(c.title) + '</div>' +
         (c.tag ? '<div class="course-tag">' + esc(c.tag) + '</div>' : '') +
@@ -429,7 +455,7 @@ body.theme-gold {
     { x: 118, len: 5,  size: 7,   fill: 'url(#b-gold)',    rot: 2.5 }
   ];
   var bh = document.getElementById('baubles');
-  if (GOLD) B.forEach(function (b) { if (b.fill === 'url(#b-emerald)') b.fill = 'url(#b-rose)'; });
+  B.forEach(function (b) { if (b.fill === 'url(#b-emerald)') b.fill = GOLD ? 'url(#b-rose)' : 'url(#b-pearl)'; });
   B.forEach(function (b) {
     bh.insertAdjacentHTML('beforeend',
       '<div class="bauble" style="left:' + (b.x - b.size / 2) + 'mm;transform:rotate(' + b.rot + 'deg)">' +
