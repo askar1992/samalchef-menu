@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <title>Samalchef — Новогоднее меню 2027 (PDF)</title>
 <!--
-  Шаблон для PDF (A4, 2 страницы). Блюда и цены берутся из ../newyear-menu.js.
+  Шаблон для PDF (A4, 2 страницы). Темы: ?theme=red (по умолчанию) и ?theme=gold.
+  Блюда и цены берутся из ../newyear-menu.js.
   Собрать PDF:  node print/build-pdf.js
   Какие разделы на какой странице — атрибуты data-courses ниже.
 -->
@@ -175,6 +176,47 @@ body {
   font-size: 7pt; letter-spacing: .26em; text-transform: uppercase; color: rgba(224,191,174,.85);
 }
 .finale + .run-foot { margin-top: 5mm; }
+
+/* ═══════════ ТЕМА «МАТОВОЕ ЗОЛОТО» (?theme=gold) ═══════════ */
+body.theme-gold {
+  --card:   rgba(255,249,236,.42);
+  --gold:   #8c5e34;
+  --gold-hi:#6e2a24;
+  --cream:  #3a2418;
+  --muted:  #74583f;
+  --line:   rgba(110,70,35,.32);
+  --line-soft: rgba(110,70,35,.16);
+  --logo-line: #8c5e34; --logo-mono: #6e2a24; --logo-name: #3a2418; --logo-sub: #74583f;
+  background: #8a6a3c;
+}
+.theme-gold .page {
+  background:
+    radial-gradient(160mm 90mm at 50% 0%, rgba(255,247,228,.45), transparent 70%),
+    radial-gradient(140mm 140mm at 105% 60%, rgba(255,240,210,.18), transparent 70%),
+    radial-gradient(140mm 140mm at -5% 95%, rgba(120,80,30,.16), transparent 70%),
+    linear-gradient(180deg, #dcc493 0%, #d0b27c 55%, #c3a06a 100%);
+}
+.theme-gold .frame, .theme-gold .corner { opacity: .55; }
+.theme-gold .baubles { opacity: .6; }
+.theme-gold .bauble .string { background: linear-gradient(180deg, rgba(110,70,35,0), rgba(110,70,35,.5)); }
+.theme-gold .snow { opacity: .7; }
+.theme-gold .headline .t1 { color: #5a2a1e; }
+.theme-gold .headline .yr .gold-text { color: #6e2a24; }
+.theme-gold .headline .spark { opacity: .45; }
+.theme-gold .greet::before, .theme-gold .greet::after,
+.theme-gold .ornament::before, .theme-gold .ornament::after { background: linear-gradient(90deg, transparent, rgba(110,70,35,.45)); }
+.theme-gold .ornament { opacity: .7; }
+.theme-gold .course { box-shadow: 0 1.5mm 5mm rgba(90,60,20,.14); }
+.theme-gold .course-head::before {
+  background: linear-gradient(180deg, rgba(235,220,190,.1) 0%, rgba(236,222,193,.55) 50%, rgba(233,217,184,.97) 100%);
+}
+.theme-gold .course-title { text-shadow: 0 0 2mm rgba(255,248,232,.9), 0 0 5mm rgba(255,248,232,.7); }
+.theme-gold .numeral, .theme-gold .course-tag { color: #6e2a24; }
+.theme-gold .dish-dots { border-bottom-color: rgba(110,70,35,.4); }
+.theme-gold .how div { background: rgba(255,249,236,.32); }
+.theme-gold .how span { color: #4a3122; }
+.theme-gold .run-foot { color: rgba(90,60,40,.8); }
+.theme-gold .finale .bon .gold-text { color: #6e2a24; }
 </style>
 </head>
 <body>
@@ -186,6 +228,7 @@ body {
     </linearGradient>
     <radialGradient id="b-gold" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff4cf"/><stop offset=".35" stop-color="#e6c47a"/><stop offset=".8" stop-color="#93702f"/><stop offset="1" stop-color="#5a4119"/></radialGradient>
     <radialGradient id="b-pearl" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#f1e8d9"/><stop offset=".85" stop-color="#a39a88"/><stop offset="1" stop-color="#5c564a"/></radialGradient>
+    <radialGradient id="b-rose" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#f3d3c8"/><stop offset=".4" stop-color="#b86a62"/><stop offset=".85" stop-color="#7a3530"/><stop offset="1" stop-color="#4f201d"/></radialGradient>
     <radialGradient id="b-emerald" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#9fd8b4"/><stop offset=".35" stop-color="#2f7a52"/><stop offset=".85" stop-color="#0f3b25"/><stop offset="1" stop-color="#062014"/></radialGradient>
 
     <symbol id="sparkle" viewBox="0 0 40 40">
@@ -211,13 +254,13 @@ body {
       <circle cx="1" cy="29" r="1.3" fill="currentColor"/><circle cx="29" cy="1" r="1.3" fill="currentColor"/>
     </symbol>
     <symbol id="logo" viewBox="0 0 300 110">
-      <circle cx="55" cy="55" r="48" fill="none" stroke="#e0be78" stroke-width="1.4"/>
-      <circle cx="55" cy="55" r="43" fill="none" stroke="#e0be78" stroke-width="0.6" opacity=".6"/>
-      <text x="55" y="73" font-family="Playfair Display, Georgia, serif" font-size="52" font-weight="700" fill="#f0d08e" text-anchor="middle" font-style="italic">SC</text>
-      <text x="118" y="42" font-family="Playfair Display, Georgia, serif" font-size="26" font-weight="600" fill="#fbf1e3" letter-spacing="1">Samal</text>
-      <text x="118" y="70" font-family="Playfair Display, Georgia, serif" font-size="26" fill="#e0be78" letter-spacing="1" font-style="italic">chef</text>
-      <line x1="118" y1="78" x2="295" y2="78" stroke="#e0be78" stroke-width="0.7" opacity=".7"/>
-      <text x="118" y="92" font-family="Manrope, sans-serif" font-size="9" fill="#e0bfae" letter-spacing="4">ДОМАШНЯЯ КУХНЯ</text>
+      <circle cx="55" cy="55" r="48" fill="none" style="stroke: var(--logo-line, #e0be78)" stroke-width="1.4"/>
+      <circle cx="55" cy="55" r="43" fill="none" style="stroke: var(--logo-line, #e0be78)" stroke-width="0.6" opacity=".6"/>
+      <text x="55" y="73" font-family="Playfair Display, Georgia, serif" font-size="52" font-weight="700" style="fill: var(--logo-mono, #f0d08e)" text-anchor="middle" font-style="italic">SC</text>
+      <text x="118" y="42" font-family="Playfair Display, Georgia, serif" font-size="26" font-weight="600" style="fill: var(--logo-name, #fbf1e3)" letter-spacing="1">Samal</text>
+      <text x="118" y="70" font-family="Playfair Display, Georgia, serif" font-size="26" style="fill: var(--logo-line, #e0be78)" letter-spacing="1" font-style="italic">chef</text>
+      <line x1="118" y1="78" x2="295" y2="78" style="stroke: var(--logo-line, #e0be78)" stroke-width="0.7" opacity=".7"/>
+      <text x="118" y="92" font-family="Manrope, sans-serif" font-size="9" style="fill: var(--logo-sub, #e0bfae)" letter-spacing="4">ДОМАШНЯЯ КУХНЯ</text>
     </symbol>
     <symbol id="wa" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></symbol>
     <symbol id="ig" viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.64-.07-4.85s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></symbol>
@@ -293,6 +336,9 @@ body {
 <script src="../newyear-menu.js"></script>
 <script>
 (function () {
+  var THEME = new URLSearchParams(location.search).get('theme') || 'red';
+  document.body.classList.add('theme-' + THEME);
+  var GOLD = THEME === 'gold';
   var ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function price(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
@@ -338,16 +384,16 @@ body {
     svg.setAttribute('preserveAspectRatio', 'none');
     for (var i = 0; i < +svg.dataset.stars; i++) {
       out += '<circle cx="' + (r() * W).toFixed(1) + '" cy="' + (r() * H).toFixed(1) + '" r="' + (.12 + r() * .26).toFixed(2) +
-             '" fill="#ffe7b0" opacity="' + (.3 + r() * .5).toFixed(2) + '"/>';
+             '" fill="' + (GOLD ? '#fffaf0' : '#ffe7b0') + '" opacity="' + (.3 + r() * .5).toFixed(2) + '"/>';
     }
     for (var j = 0; j < +svg.dataset.flakes; j++) {
       var z = r();
       out += '<circle cx="' + (r() * W).toFixed(1) + '" cy="' + (r() * H).toFixed(1) + '" r="' + (.2 + z * .7).toFixed(2) +
-             '" fill="#fff" opacity="' + (.14 + z * .45).toFixed(2) + '"/>';
+             '" fill="#fff" opacity="' + ((GOLD ? .1 : .14) + z * (GOLD ? .35 : .45)).toFixed(2) + '"/>';
     }
     for (var k = 0; k < 6; k++) {
       var x = r() * W, y = r() * H, s = 1 + r() * 1.6;
-      out += '<path d="M' + (x - s) + ' ' + y + 'H' + (x + s) + 'M' + x + ' ' + (y - s) + 'V' + (y + s) + '" stroke="#ffe7b0" stroke-width=".18" opacity=".8"/>';
+      out += '<path d="M' + (x - s) + ' ' + y + 'H' + (x + s) + 'M' + x + ' ' + (y - s) + 'V' + (y + s) + '" stroke="' + (GOLD ? '#fff8e8' : '#ffe7b0') + '" stroke-width=".18" opacity=".8"/>';
     }
     svg.innerHTML = out;
   });
@@ -363,6 +409,7 @@ body {
     { x: 118, len: 5,  size: 7,   fill: 'url(#b-gold)',    rot: 2.5 }
   ];
   var bh = document.getElementById('baubles');
+  if (GOLD) B.forEach(function (b) { if (b.fill === 'url(#b-emerald)') b.fill = 'url(#b-rose)'; });
   B.forEach(function (b) {
     bh.insertAdjacentHTML('beforeend',
       '<div class="bauble" style="left:' + (b.x - b.size / 2) + 'mm;transform:rotate(' + b.rot + 'deg)">' +
@@ -422,7 +469,8 @@ body {
       return document.fonts.load(cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily, el.textContent);
     }));
   }).then(function () {
-    document.querySelectorAll('.gold-text').forEach(function (el) {
+    // в матовой теме — без блеска: заголовки остаются обычным текстом
+    if (!GOLD) document.querySelectorAll('.gold-text').forEach(function (el) {
       goldify(el, { ghost: el.hasAttribute('data-ghost') });
     });
     document.body.dataset.ready = '1';

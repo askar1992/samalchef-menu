@@ -1,18 +1,24 @@
-// Собирает PDF из шаблона print/newyear-2027.html.
-// Запуск из корня репозитория:  node print/build-pdf.js [путь-к-pdf]
+// Собирает PDF из шаблона print/newyear-2027.html — в двух темах.
+// Запуск из корня репозитория:  node print/build-pdf.js [папка-для-pdf]
 const path = require('path');
+const { pathToFileURL } = require('url');
 const { chromium } = require('playwright');
 
+const THEMES = { red: 'красное', gold: 'золотое' };
+
 (async () => {
-  const src = path.resolve(__dirname, 'newyear-2027.html');
-  const out = path.resolve(process.argv[2] || path.join(__dirname, 'Samalchef_Новогоднее_меню_2027.pdf'));
+  const src = pathToFileURL(path.resolve(__dirname, 'newyear-2027.html')).href;
+  const dir = path.resolve(process.argv[2] || __dirname);
   const browser = await chromium.launch();
-  const page = await browser.newPage();
-  await page.goto('file://' + src, { waitUntil: 'networkidle' });
-  await page.waitForSelector('body[data-ready="1"]');
-  await page.evaluate(() => document.fonts.ready);
-  await page.evaluate(() => Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))));
-  await page.pdf({ path: out, format: 'A4', printBackground: true, preferCSSPageSize: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
+  for (const [theme, label] of Object.entries(THEMES)) {
+    const page = await browser.newPage();
+    await page.goto(src + '?theme=' + theme, { waitUntil: 'networkidle' });
+    await page.waitForSelector('body[data-ready="1"]');
+    await page.evaluate(() => Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))));
+    const out = path.join(dir, `Samalchef_Новогоднее_меню_2027_${label}.pdf`);
+    await page.pdf({ path: out, format: 'A4', printBackground: true, preferCSSPageSize: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } });
+    await page.close();
+    console.log('PDF:', out);
+  }
   await browser.close();
-  console.log('PDF:', out);
 })();
