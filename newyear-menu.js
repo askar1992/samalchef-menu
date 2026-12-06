@@ -3,56 +3,54 @@
    Цена — число в тенге, без пробелов.
    { group: '…' } — подзаголовок; следующие позиции с sub: true
    идут под ним с отступом.
-   ⚠ Цены пока прошлогодние — заменить на новые.
+   Цены 2027 — с рукописных правок от 06.12.2026.
    Этот файл общий: его читают и страница newyear.html,
    и шаблон для PDF print/newyear-2027.html.
    ═══════════════════════════════════════════════ */
 var MENU = [
   { id: 'salaty', title: 'Салаты', tag: 'Классика праздничного стола', img: 'img/ny/salaty.jpg', items: [
-    { name: 'Фунчоза',            unit: '1 кг', price: 8500 },
-    { name: 'Селёдка под шубой',  unit: '1 кг', price: 7500 },
-    { name: 'Оливье',             unit: '1 кг', price: 7000 },
-    { name: 'Винегрет',           unit: '1 кг', price: 6500 },
-    { name: 'Крабовый',           unit: '1 кг', price: 7500 },
-    { name: 'Домашние соленья',   unit: '1 кг', price: 7000 }
+    { name: 'Фунчоза',            unit: '1 кг', price: 9500 },
+    { name: 'Селёдка под шубой',  unit: '1 кг', price: 9000 },
+    { name: 'Оливье',             unit: '1 кг', price: 8000 },
+    { name: 'Винегрет',           unit: '1 кг', price: 7500 }
   ]},
   { id: 'zakuski', title: 'Выпечка и закуски', tag: 'К первому тосту', img: 'img/ny/zakuski.jpg', items: [
-    { name: 'Блины с сёмгой',     unit: '1 шт.',  price: 6000 },
+    { name: 'Блины с сёмгой',     unit: '1 шт.',  price: 7000 },
     { name: 'Ассорти из конины',  unit: '600 г',  price: 15000 },
-    { name: 'Эклеры с сёмгой', desc: 'и творожным сыром', unit: '1 шт.', price: 1400 }
+    { name: 'Эклеры с сёмгой', desc: 'и творожным сыром', unit: '1 шт.', price: 1800 }
   ]},
   { id: 'osnovnye', title: 'Основные блюда', tag: 'Горячее к бою курантов', img: 'img/ny/osnovnye.jpg', items: [
     { name: 'Пирог с курицей',    unit: '1 шт.', price: 11000 },
-    { name: 'Пирог с брынзой',    unit: '1 шт.', price: 9000 },
-    { name: 'Пирог мясной',       unit: '1 шт.', price: 11000 },
-    { name: 'Пирог с сёмгой',     unit: '1 шт.', price: 15000 },
+    { name: 'Пирог с брынзой',    unit: '1 шт.', price: 10000 },
+    { name: 'Пирог мясной',       unit: '1 шт.', price: 13000 },
+    { name: 'Пирог с сёмгой',     unit: '1 шт.', price: 16000 },
     { group: 'Запечённая курица' },
-    { name: 'Крылья', sub: true,  unit: '1 порц.', price: 6000 },
-    { name: 'Ножки',  sub: true,  unit: '1 порц.', price: 6500 },
+    { name: 'Крылья', sub: true,  unit: '1 порц.', price: 7000 },
+    { name: 'Ножки',  sub: true,  unit: '1 порц.', price: 7000 },
     { group: 'Запечённое мясо' },
-    { name: 'Баранина', sub: true,                      unit: '1 кг', price: 18000 },
-    { name: 'Индейка',  sub: true, desc: 'грудинка',    unit: '1 кг', price: 18000 },
-    { name: 'Говяжья вырезка', sub: true,               unit: '1 кг', price: 18000 }
+    { name: 'Баранина', sub: true,                      unit: '1 кг', price: 20000 },
+    { name: 'Индейка',  sub: true, desc: 'грудинка',    unit: '1 кг', price: 20000 },
+    { name: 'Говяжья вырезка', sub: true,               unit: '1 кг', price: 20000 }
   ]},
   { id: 'deserty', title: 'Десерты', tag: 'Сладкий финал года', img: 'img/ny/deserty.jpg', items: [
-    { name: 'Эклеры',             unit: '40 шт.', price: 10500 },
-    { name: 'Творожный пирог',    unit: '1 шт.',  price: 9500 },
-    { name: 'Яблочный пирог',     unit: '1 шт.',  price: 9000 },
-    { name: 'Лимонный пирог',     unit: '1 шт.',  price: 9000 },
-    { name: 'Пирог с курагой',    unit: '1 шт.',  price: 9000 },
+    { name: 'Эклеры',             unit: '40 шт.', price: 13000 },
+    { name: 'Творожный пирог',    unit: '1 шт.',  price: 10000 },
+    { name: 'Яблочный пирог',     unit: '1 шт.',  price: 10000 },
+    { name: 'Лимонный пирог',     unit: '1 шт.',  price: 10000 },
+    { name: 'Пирог с курагой',    unit: '1 шт.',  price: 11000 },
     { name: 'Муравейник',         unit: '1 шт.',  price: 13000 },
-    { name: 'Медовик',            unit: '1 шт.',  price: 13000 },
-    { name: 'Наполеон',           unit: '1 шт.',  price: 15000 }
+    { name: 'Медовик',            unit: '1 шт.',  price: 15000 },
+    { name: 'Наполеон',           unit: '1 шт.',  price: 17000 }
   ]},
   { id: 'polufabrikaty', title: 'Полуфабрикаты', tag: 'Чтобы праздник продолжался', img: 'img/ny/polufabrikaty.jpg', items: [
     { group: 'Манты' },
     { name: 'Говядина с тыквой', sub: true, unit: '1 шт.', price: 400 },
-    { name: 'Говядина с луком',  sub: true, unit: '1 шт.', price: 400 },
-    { name: 'Конина с луком',    sub: true, unit: '1 шт.', price: 450 },
+    { name: 'Говядина с луком',  sub: true, unit: '1 шт.', price: 450 },
+    { name: 'Конина с луком',    sub: true, unit: '1 шт.', price: 500 },
     { group: 'Самса' },
-    { name: 'Мясная',            sub: true, unit: '1 шт.', price: 450 },
-    { name: 'Куриная',           sub: true, unit: '1 шт.', price: 400 },
-    { name: 'С брынзой',         sub: true, unit: '1 шт.', price: 350 }
+    { name: 'Мясная',            sub: true, unit: '1 шт.', price: 500 },
+    { name: 'Куриная',           sub: true, unit: '1 шт.', price: 500 },
+    { name: 'С брынзой',         sub: true, unit: '1 шт.', price: 500 }
   ]}
 ];
 
