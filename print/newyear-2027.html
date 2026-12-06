@@ -9,7 +9,7 @@
   Собрать PDF:  node print/build-pdf.js
   Какие разделы на какой странице — атрибуты data-courses ниже.
 -->
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
 <style>
 @page { size: A4; margin: 0; }
 :root {
@@ -200,6 +200,30 @@ body {
 .theme-red .headline .spark { opacity: .55; }
 .theme-red .ornament { opacity: .75; }
 
+/* ═══════════ ШРИФТ БЕЗ ЗАСЕЧЕК (?font=sans) ═══════════ */
+body.font-sans { --serif: 'Montserrat', 'Manrope', sans-serif; --italic: 'Montserrat', 'Manrope', sans-serif; }
+body.font-sans * { font-style: normal; }
+body.font-sans .headline { gap: 7mm; }
+body.font-sans .headline .t1 { font-weight: 300; font-size: 22pt; letter-spacing: .16em; text-transform: uppercase; }
+body.font-sans .headline .yr { font-weight: 700; font-size: 52pt; letter-spacing: -.01em; }
+body.font-sans .greet span { font-weight: 500; font-size: 11pt; letter-spacing: .06em; }
+body.font-sans .lead { font-weight: 300; font-size: 9pt; letter-spacing: .02em; margin-top: 2mm; }
+body.font-sans .mast-top .order b { font-weight: 600; font-size: 11pt; }
+body.font-sans .run-head .rt { font-weight: 300; font-size: 9.5pt; letter-spacing: .2em; text-transform: uppercase; }
+body.font-sans .numeral { font-size: 7.5pt; font-weight: 500; }
+body.font-sans .course-title { font-weight: 600; font-size: 15pt; letter-spacing: .1em; text-transform: uppercase; }
+body.font-sans .course-tag { font-weight: 300; font-size: 8.5pt; letter-spacing: .06em; margin-top: 1.2mm; }
+body.font-sans .group { font-weight: 600; font-size: 8pt; letter-spacing: .18em; text-transform: uppercase; }
+body.font-sans .dish-name { font-weight: 400; font-size: 10pt; }
+body.font-sans .dish-name small { font-weight: 300; font-size: 7.5pt; letter-spacing: .02em; margin-top: .4mm; }
+body.font-sans .dish-unit { font-weight: 300; font-size: 8pt; }
+body.font-sans .dish-price { font-weight: 600; font-size: 10pt; }
+body.font-sans .finale .bon { font-weight: 300; font-size: 26pt; letter-spacing: .04em; }
+body.font-sans .finale .wish { font-weight: 300; font-size: 10.5pt; letter-spacing: .06em; }
+body.font-sans.no-photo .page.p1 { --row-pad: 4.1mm; }
+body.font-sans.no-photo .page.p2 { --row-pad: 4.9mm; }
+body.font-sans .how b { font-weight: 600; font-size: 11pt; letter-spacing: .1em; }
+
 /* ═══════════ ТЕМА «МАТОВОЕ ЗОЛОТО» (?theme=gold) ═══════════ */
 body.theme-gold {
   --card:   rgba(255,247,226,.5);
@@ -366,6 +390,7 @@ body.theme-gold {
 (function () {
   var THEME = new URLSearchParams(location.search).get('theme') || 'red';
   document.body.classList.add('theme-' + THEME);
+  if (new URLSearchParams(location.search).get('font') === 'sans') document.body.classList.add('font-sans');
   var GOLD = THEME === 'gold';
   var PHOTOS = GOLD;                       // в красной теме — без фото
   if (!PHOTOS) document.body.classList.add('no-photo');
@@ -480,17 +505,19 @@ body.theme-gold {
   function goldify(el, opt) {
     opt = opt || {};
     var cs = getComputedStyle(el), text = el.textContent.trim();
+    if (cs.textTransform === 'uppercase') text = text.toUpperCase();
+    var ls = (cs.letterSpacing === 'normal' || !document.body.classList.contains('font-sans')) ? '0px' : cs.letterSpacing;
     var fs = parseFloat(cs.fontSize);
     var font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
     var S = 4, c = document.createElement('canvas'), x = c.getContext('2d');
-    x.font = font;
+    x.font = font; x.letterSpacing = ls;
     var m = x.measureText(text);
     var asc = m.actualBoundingBoxAscent, desc = m.actualBoundingBoxDescent;
     var pad = fs * .14, gx = opt.ghost ? fs * .04 : 0;
     var w = Math.ceil(m.actualBoundingBoxLeft + m.actualBoundingBoxRight + pad * 2 + gx);
     var h = Math.ceil(asc + desc + pad * 2 + gx);
     c.width = w * S; c.height = h * S;
-    x.scale(S, S); x.font = font;
+    x.scale(S, S); x.font = font; x.letterSpacing = ls;
     var ox = pad + m.actualBoundingBoxLeft, oy = pad + asc;
     if (opt.ghost) {
       x.strokeStyle = 'rgba(255,231,176,.4)'; x.lineWidth = Math.max(.7, fs * .008);
